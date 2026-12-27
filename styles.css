@@ -127,6 +127,64 @@ body {
   color: var(--bg);
 }
 
+/* The featured tab. Gradient stops are fixed rather than var(--accent),
+   which lightens to #e08a57 in dark mode and would drop the white label to
+   roughly 2:1. These hold white at ~5:1 in both themes. */
+.dimension-btn--feature,
+.dimension-btn--feature[aria-selected="true"] {
+  position: relative;
+  overflow: hidden;
+  border-color: transparent;
+  background: linear-gradient(135deg, #b85426 0%, #a24a8e 52%, #5b4bd6 100%);
+  color: #fff;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.1), 0 6px 18px rgba(91, 75, 214, 0.3);
+}
+
+.dimension-btn--feature:hover {
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.12), 0 8px 22px rgba(91, 75, 214, 0.42);
+}
+
+/* Selected state can't be the usual ink fill without losing the gradient, so
+   it reads as a ring instead. */
+.dimension-btn--feature[aria-selected="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px rgba(91, 75, 214, 0.55),
+    0 6px 18px rgba(91, 75, 214, 0.3);
+}
+
+/* The shine. pointer-events stays none so it never swallows the click. */
+.dimension-btn--feature::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: chip-sheen 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.dimension-btn--feature > * {
+  position: relative;
+}
+
+@keyframes chip-sheen {
+  0%,
+  65% {
+    transform: translateX(-120%);
+  }
+  85%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
 /* ---------- Sections (accordion) ---------- */
 .section {
   border-bottom: 1px solid var(--line);
@@ -3126,6 +3184,7 @@ body {
     padding-top: 18px;
   }
   .hl-marq-track { animation: none !important; transform: none; }
+  .dimension-btn--feature::after { animation: none !important; opacity: 0; }
 }
 
 /* ---------- Tip deck — swipeable prompting tips ---------- */

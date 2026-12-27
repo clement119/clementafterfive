@@ -20,6 +20,7 @@
   /* ---------------- Theme ---------------- */
   const THEME_KEY = "lj-theme";
   const VIEW_KEY = "lj-view";
+  const FEATURE_KEY = "lj-feature-seen";
 
   // Which tab you were on, which sections you had open, and how far down you
   // were. Without this, following an external link and coming back rebuilds
@@ -181,12 +182,17 @@
   // Group notes by dimension, preserving first-seen order. Fully dynamic.
   const dimensions = [];
   const byDimension = new Map();
+  // A note marked `feature: true` flags its whole dimension as the featured
+  // one: its tab chip gets the gradient treatment. Kept in the data so no
+  // dimension name has to be hardcoded here.
+  let featuredDim = null;
   for (const note of journal) {
     const dim = note.dimension || "Notes";
     if (!byDimension.has(dim)) {
       byDimension.set(dim, []);
       dimensions.push(dim);
     }
+    if (note.feature === true && !featuredDim) featuredDim = dim;
     byDimension.get(dim).push(note);
   }
 
@@ -4488,7 +4494,8 @@
 
     dimensions.forEach((dim, i) => {
       const btn = document.createElement("button");
-      btn.className = "dimension-btn";
+      btn.className =
+        "dimension-btn" + (dim === featuredDim ? " dimension-btn--feature" : "");
       btn.type = "button";
       btn.textContent = dim;
       btn.setAttribute("role", "tab");
@@ -4549,8 +4556,21 @@
   // Restore the tab first: the section builders read viewState while the
   // tab renders, so it has to be loaded before either call.
   viewState = readView();
-  const activeDim =
+  let activeDim =
     viewState.dim && dimensions.indexOf(viewState.dim) > -1 ? viewState.dim : dimensions[0];
+
+  // dimensions[0] only lands readers who have no saved tab. Without this, the
+  // remembered-tab feature would send every returning reader straight back to
+  // where they were and hide the featured tab from exactly the people who have
+  // been here before. Fires once per browser, then normal memory resumes.
+  try {
+    if (featuredDim && !localStorage.getItem(FEATURE_KEY)) {
+      localStorage.setItem(FEATURE_KEY, "1");
+      activeDim = featuredDim;
+      viewState.y = 0;
+    }
+  } catch (e) {}
+
   viewState.dim = activeDim;
 
   // Stop the browser applying its own remembered position on top of ours.

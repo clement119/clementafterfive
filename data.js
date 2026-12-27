@@ -29,6 +29,170 @@
 
 const journal = [
   {
+    dimension: "Build Something Big",
+    feature: true,
+    title: "Prompt Claude to Build a Big Project",
+    subtitle:
+      "Six tips from Alex Albert for handing Claude something ambitious \u2014 and the one prompt that carries all six.",
+    date: "2026-12-27",
+    sections: [
+      {
+        title: "Why a big build needs a different prompt",
+        items: [
+          { text: "The brief itself stays small. A sentence or two is plenty \u2014 what sinks these runs isn't a thin idea, it's Claude not knowing what \"good\" means to you." },
+          { text: "So the prompt spends its words on the standard instead: which details you'll inspect, how the two of you will work, and when Claude should stop and check its own output." },
+          { text: "Expect it to take a while. Alex often kicks one of these off and lets it run overnight." },
+        ],
+      },
+      {
+        title: "The six tips \u2014 swipe through",
+        open: true,
+        items: [
+          {
+            text: "Each card carries the tip and the exact wording from it. Copy any one on its own, or build all six into a single prompt further down.",
+            plain: true,
+          },
+          {
+            tipDeck: {
+              cards: [
+                {
+                  icon: "bulb",
+                  tint: "#dfe3d2",
+                  title: "Keep the idea short",
+                  line: "Describe what you want to make in a sentence or two.",
+                  prompt:
+                    "A redwood forest where I can zoom from above the canopy into a leaf, a cell, and down to atoms.",
+                },
+                {
+                  icon: "flag",
+                  tint: "#c9d3de",
+                  title: "Set the bar",
+                  line: "Tell Claude which details you'll be looking at.",
+                  prompt:
+                    "I'll notice small details like if one tree or the water in the background looks fake.",
+                },
+                {
+                  icon: "hands",
+                  tint: "#e4cdc0",
+                  title: "Say how you'll work together",
+                  line: "Tell Claude whether you'll give notes along the way or check in at the end.",
+                  prompt:
+                    "Take your time. If a question comes up, make your best call and flag it so I can review it at the end.",
+                },
+                {
+                  icon: "glass",
+                  tint: "#d4d0e4",
+                  title: "Have Claude check its work as it goes",
+                  line: "Ask for a rough version first, then another look after every change.",
+                  prompt:
+                    "Zoom in and compare it to your references. Fix whatever looks off, then look again.",
+                },
+                {
+                  icon: "chats",
+                  tint: "#cfdcd4",
+                  title: "Get a second opinion",
+                  line: "Claude can be generous when reviewing its own drafts, so ask a new chat for notes.",
+                  prompt:
+                    "Here's what I asked for and what I got. What needs the most work?",
+                  note: "Then bring the notes back for another pass.",
+                },
+                {
+                  icon: "checks",
+                  tint: "#e2d1dd",
+                  title: "Take the last look yourself",
+                  line: "Before you share it, ask Claude where to look first.",
+                  prompt:
+                    "Tell me what still feels rough and what you couldn't check.",
+                },
+              ],
+            },
+          },
+        ],
+      },
+      {
+        title: "All six prompts \u2014 copy any one",
+        items: [
+          { prompt: "A redwood forest where I can zoom from above the canopy into a leaf, a cell, and down to atoms." },
+          { prompt: "I'll notice small details like if one tree or the water in the background looks fake." },
+          { prompt: "Take your time. If a question comes up, make your best call and flag it so I can review it at the end." },
+          { prompt: "Zoom in and compare it to your references. Fix whatever looks off, then look again." },
+          { prompt: "Here's what I asked for and what I got. What needs the most work?" },
+          { prompt: "Tell me what still feels rough and what you couldn't check." },
+        ],
+      },
+      {
+        title: "All six in one prompt \u2014 build it",
+        items: [
+          { heading: "Add your idea at the top and change the details to fit" },
+          { text: "Left alone, it reads exactly as the original.", plain: true },
+          {
+            builder: {
+              controls: [
+                {
+                  id: "idea",
+                  type: "input",
+                  label: "Your idea, in a sentence or two",
+                  placeholder:
+                    "A redwood forest where I can zoom from the canopy into a leaf, a cell, and down to atoms",
+                  fallback: "[Your idea in a sentence or two]",
+                },
+                {
+                  id: "details",
+                  type: "input",
+                  label: "The detail you'll notice",
+                  placeholder: "one tree or the water in the background looks fake",
+                  fallback: "one tree or the water in the background looks fake",
+                },
+                {
+                  id: "approach",
+                  label: "What you're building",
+                  choices: [
+                    {
+                      label: "Visual or render",
+                      value:
+                        "Start by studying references of the real thing and get a rough version working. Zoom in and compare it to your references. Fix whatever looks off, then look again.",
+                    },
+                    {
+                      label: "App or tool",
+                      value:
+                        "Start by studying how the best existing tools handle this and get a rough version working end to end. Use it yourself and compare it to those references. Fix whatever feels off, then try it again.",
+                    },
+                    {
+                      label: "Writing or deck",
+                      value:
+                        "Start by studying strong examples of this format and get a rough draft down end to end. Read it back against those examples. Fix whatever reads weak, then read it again.",
+                    },
+                  ],
+                },
+                {
+                  id: "workstyle",
+                  label: "How you'll work together",
+                  choices: [
+                    {
+                      label: "Check in at the end",
+                      value:
+                        "Take your time. If a question comes up, make your best call and flag it so I can review it at the end.",
+                    },
+                    {
+                      label: "Notes along the way",
+                      value:
+                        "Check in with me at each milestone before you move on, and ask when a question comes up rather than deciding it alone.",
+                    },
+                  ],
+                },
+              ],
+              template:
+                "{idea}\n\nI'll notice small details like if {details}. {workstyle}\n\n{approach}\n\nWhen you think you're done, treat that as your first draft. I'll get a second opinion and bring back notes for another full pass.\n\nAt the end, tell me what still feels rough and what you couldn't check.",
+            },
+          },
+        ],
+      },
+    ],
+    footer:
+      "From Alex Albert at Anthropic, via @claudeai. Give it the idea, the bar and the working style up front \u2014 then let it run.",
+  },
+
+  {
     dimension: "Content Creation",
     title: "20 Claude Prompts to Grow Your Brand",
     subtitle: "Don't use all 20. Pick 2–3 per piece of content.",
@@ -2793,169 +2957,6 @@ const journal = [
     ],
     footer:
       "Smaller steps give the agent more context, fewer dead ends, and far less wasted time and spend.",
-  },
-
-  {
-    dimension: "Working with AI Agents",
-    title: "Prompt Claude to Build a Big Project",
-    subtitle:
-      "Six tips from Alex Albert for handing Claude something ambitious \u2014 and the one prompt that carries all six.",
-    date: "2026-12-27",
-    sections: [
-      {
-        title: "Why a big build needs a different prompt",
-        items: [
-          { text: "The brief itself stays small. A sentence or two is plenty \u2014 what sinks these runs isn't a thin idea, it's Claude not knowing what \"good\" means to you." },
-          { text: "So the prompt spends its words on the standard instead: which details you'll inspect, how the two of you will work, and when Claude should stop and check its own output." },
-          { text: "Expect it to take a while. Alex often kicks one of these off and lets it run overnight." },
-        ],
-      },
-      {
-        title: "The six tips \u2014 swipe through",
-        open: true,
-        items: [
-          {
-            text: "Each card carries the tip and the exact wording from it. Copy any one on its own, or build all six into a single prompt further down.",
-            plain: true,
-          },
-          {
-            tipDeck: {
-              cards: [
-                {
-                  icon: "bulb",
-                  tint: "#dfe3d2",
-                  title: "Keep the idea short",
-                  line: "Describe what you want to make in a sentence or two.",
-                  prompt:
-                    "A redwood forest where I can zoom from above the canopy into a leaf, a cell, and down to atoms.",
-                },
-                {
-                  icon: "flag",
-                  tint: "#c9d3de",
-                  title: "Set the bar",
-                  line: "Tell Claude which details you'll be looking at.",
-                  prompt:
-                    "I'll notice small details like if one tree or the water in the background looks fake.",
-                },
-                {
-                  icon: "hands",
-                  tint: "#e4cdc0",
-                  title: "Say how you'll work together",
-                  line: "Tell Claude whether you'll give notes along the way or check in at the end.",
-                  prompt:
-                    "Take your time. If a question comes up, make your best call and flag it so I can review it at the end.",
-                },
-                {
-                  icon: "glass",
-                  tint: "#d4d0e4",
-                  title: "Have Claude check its work as it goes",
-                  line: "Ask for a rough version first, then another look after every change.",
-                  prompt:
-                    "Zoom in and compare it to your references. Fix whatever looks off, then look again.",
-                },
-                {
-                  icon: "chats",
-                  tint: "#cfdcd4",
-                  title: "Get a second opinion",
-                  line: "Claude can be generous when reviewing its own drafts, so ask a new chat for notes.",
-                  prompt:
-                    "Here's what I asked for and what I got. What needs the most work?",
-                  note: "Then bring the notes back for another pass.",
-                },
-                {
-                  icon: "checks",
-                  tint: "#e2d1dd",
-                  title: "Take the last look yourself",
-                  line: "Before you share it, ask Claude where to look first.",
-                  prompt:
-                    "Tell me what still feels rough and what you couldn't check.",
-                },
-              ],
-            },
-          },
-        ],
-      },
-      {
-        title: "All six prompts \u2014 copy any one",
-        items: [
-          { prompt: "A redwood forest where I can zoom from above the canopy into a leaf, a cell, and down to atoms." },
-          { prompt: "I'll notice small details like if one tree or the water in the background looks fake." },
-          { prompt: "Take your time. If a question comes up, make your best call and flag it so I can review it at the end." },
-          { prompt: "Zoom in and compare it to your references. Fix whatever looks off, then look again." },
-          { prompt: "Here's what I asked for and what I got. What needs the most work?" },
-          { prompt: "Tell me what still feels rough and what you couldn't check." },
-        ],
-      },
-      {
-        title: "All six in one prompt \u2014 build it",
-        items: [
-          { heading: "Add your idea at the top and change the details to fit" },
-          { text: "Left alone, it reads exactly as the original.", plain: true },
-          {
-            builder: {
-              controls: [
-                {
-                  id: "idea",
-                  type: "input",
-                  label: "Your idea, in a sentence or two",
-                  placeholder:
-                    "A redwood forest where I can zoom from the canopy into a leaf, a cell, and down to atoms",
-                  fallback: "[Your idea in a sentence or two]",
-                },
-                {
-                  id: "details",
-                  type: "input",
-                  label: "The detail you'll notice",
-                  placeholder: "one tree or the water in the background looks fake",
-                  fallback: "one tree or the water in the background looks fake",
-                },
-                {
-                  id: "approach",
-                  label: "What you're building",
-                  choices: [
-                    {
-                      label: "Visual or render",
-                      value:
-                        "Start by studying references of the real thing and get a rough version working. Zoom in and compare it to your references. Fix whatever looks off, then look again.",
-                    },
-                    {
-                      label: "App or tool",
-                      value:
-                        "Start by studying how the best existing tools handle this and get a rough version working end to end. Use it yourself and compare it to those references. Fix whatever feels off, then try it again.",
-                    },
-                    {
-                      label: "Writing or deck",
-                      value:
-                        "Start by studying strong examples of this format and get a rough draft down end to end. Read it back against those examples. Fix whatever reads weak, then read it again.",
-                    },
-                  ],
-                },
-                {
-                  id: "workstyle",
-                  label: "How you'll work together",
-                  choices: [
-                    {
-                      label: "Check in at the end",
-                      value:
-                        "Take your time. If a question comes up, make your best call and flag it so I can review it at the end.",
-                    },
-                    {
-                      label: "Notes along the way",
-                      value:
-                        "Check in with me at each milestone before you move on, and ask when a question comes up rather than deciding it alone.",
-                    },
-                  ],
-                },
-              ],
-              template:
-                "{idea}\n\nI'll notice small details like if {details}. {workstyle}\n\n{approach}\n\nWhen you think you're done, treat that as your first draft. I'll get a second opinion and bring back notes for another full pass.\n\nAt the end, tell me what still feels rough and what you couldn't check.",
-            },
-          },
-        ],
-      },
-    ],
-    footer:
-      "From Alex Albert at Anthropic, via @claudeai. Give it the idea, the bar and the working style up front \u2014 then let it run.",
   },
 
   {
