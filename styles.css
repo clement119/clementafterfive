@@ -3127,3 +3127,162 @@ body {
   }
   .hl-marq-track { animation: none !important; transform: none; }
 }
+
+/* ---------- Tip deck — swipeable prompting tips ---------- */
+.tipdeck {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 2px;
+}
+
+.tipdeck-deck {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 2px;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 8px;
+  scrollbar-width: none;
+}
+.tipdeck-deck::-webkit-scrollbar {
+  display: none;
+}
+
+.tipdeck-card {
+  --tint: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 84%;
+  min-width: 0;
+  max-width: 330px;
+  scroll-snap-align: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.tipdeck-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px 0;
+}
+
+.tipdeck-badge {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: #1c1a17;
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.tipdeck-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+  opacity: 0.85;
+}
+.tipdeck-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tipdeck-title {
+  margin: 10px 0 0;
+  padding: 0 18px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.tipdeck-line {
+  margin: 8px 0 16px;
+  padding: 0 18px;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* The tinted lower half, matching the slide. The wash is a layer of its own
+   so the bubble above it keeps a plain surface in both themes. */
+.tipdeck-panel {
+  position: relative;
+  flex: 1 1 auto;
+  padding: 18px;
+  background: var(--surface-2);
+}
+.tipdeck-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tint);
+}
+/* Dimming a pastel on a dark surface just turns it grey, so the wash is
+   saturated hard and then darkened — that keeps each tip's hue readable. */
+[data-theme="dark"] .tipdeck-panel::before {
+  opacity: 0.75;
+  filter: saturate(4) brightness(0.38);
+}
+
+.tipdeck-bubble {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.05), 0 6px 18px rgba(28, 26, 23, 0.08);
+}
+
+.tipdeck-prompt {
+  min-width: 0;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.tipdeck-copy {
+  justify-self: end;
+}
+
+.tipdeck-note {
+  position: relative;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.4;
+  color: #1c1a17;
+}
+[data-theme="dark"] .tipdeck-note {
+  color: var(--ink);
+}
+
+@media (max-width: 520px) {
+  .tipdeck-card {
+    flex-basis: 88%;
+  }
+  .tipdeck-title {
+    font-size: 21px;
+  }
+}
+
+/* Subtitle of a follow-on note, sitting under its own h2. */
+.note-lede {
+  margin: -4px 0 18px;
+  max-width: 52ch;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}

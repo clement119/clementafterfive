@@ -1624,6 +1624,7 @@
     if (item && item.uiStyleLibrary) return buildUIStyleLibrary(item.uiStyleLibrary);
     if (item && item.sketchLibrary) return buildSketchLibrary(item.sketchLibrary);
     if (item && item.stylePicker) return buildStylePicker(item.stylePicker);
+    if (item && item.tipDeck) return buildTipDeck(item.tipDeck);
     if (item && item.tiltDemo) return buildTiltDemo(item.tiltDemo);
     if (item && item.code) return buildCodeBlock(item.code);
     if (item && item.heading != null) return buildHeading(item.heading);
@@ -2808,6 +2809,107 @@
     nav.append(prev, dots, next);
     requestAnimationFrame(syncDots);
     return nav;
+  }
+
+  // Line-art icons for the tip deck, one per tip, drawn at a single stroke
+  // weight so they sit together as a set.
+  const tipIcons = {
+    bulb: `<path d="M12 3.2a5.6 5.6 0 0 0-3.3 10.1c.5.4.8.9.9 1.5l.2 1h4.4l.2-1c.1-.6.4-1.1.9-1.5A5.6 5.6 0 0 0 12 3.2Z"/><path d="M12 7.2 12.8 9.4 15 10.2 12.8 11 12 13.2 11.2 11 9 10.2 11.2 9.4Z"/><path d="M9.6 18.2h4.8"/><path d="M10.4 20.6h3.2"/>`,
+    flag: `<path d="M2.5 20h19"/><path d="m2.5 20 5.5-8.5 3 4 2.5-3.5L21 20"/><path d="M13.5 12V3.5"/><path d="M13.5 4h4.2l-1.4 1.9L17.7 7.8h-4.2"/>`,
+    hands: `<path d="M2.5 10.8 6.6 6.7a2 2 0 0 1 2.8 0L12 9.3l2.6-2.6a2 2 0 0 1 2.8 0l4.1 4.1"/><path d="m8 12.2 3 3a1.6 1.6 0 0 0 2.3 0l.4-.4.9.9a1.5 1.5 0 0 0 2.1-2.1l-.9-.9"/><path d="m2.5 10.8 3 3"/><path d="m21.5 10.8-3 3"/>`,
+    glass: `<circle cx="10.4" cy="10.4" r="6.1"/><path d="m14.9 14.9 5.6 5.6"/>`,
+    chats: `<path d="M3.6 5.3a1.8 1.8 0 0 1 1.8-1.8h6.9a1.8 1.8 0 0 1 1.8 1.8v4a1.8 1.8 0 0 1-1.8 1.8H8l-3.3 2.4a.4.4 0 0 1-.6-.3v-2.3a1.8 1.8 0 0 1-.5-1.3Z"/><path d="M10.6 13.4v1.3a1.8 1.8 0 0 0 1.8 1.8h3.5l3.3 2.4a.4.4 0 0 0 .6-.3v-2.3a1.8 1.8 0 0 0 .6-1.3v-3.4a1.8 1.8 0 0 0-1.8-1.8h-3.2"/>`,
+    checks: `<rect x="3" y="3" width="5.4" height="5.4" rx="1.3"/><path d="m4.4 5.6 1.3 1.3 2.5-2.7"/><path d="M11.5 5.7H21"/><rect x="3" y="9.3" width="5.4" height="5.4" rx="1.3"/><path d="M11.5 12H21"/><rect x="3" y="15.6" width="5.4" height="5.4" rx="1.3"/><path d="M11.5 18.3H21"/>`,
+  };
+
+  // Swipeable deck of prompting tips, laid out the way the carousel they came
+  // from does: a badge and icon up top, the tip and its one line, then the
+  // example prompt sitting in a bubble on a tinted panel. Each card carries
+  // its own tint as --tint. Nav comes from the shared buildDeckNav helper
+  // rather than another hand-rolled copy.
+  function buildTipDeck(cfg) {
+    const cards = Array.isArray(cfg && cfg.cards) ? cfg.cards : [];
+
+    const wrap = document.createElement("div");
+    wrap.className = "tipdeck";
+
+    const deck = document.createElement("div");
+    deck.className = "tipdeck-deck";
+
+    cards.forEach((card, idx) => {
+      const c = document.createElement("article");
+      c.className = "tipdeck-card";
+      if (card.tint) c.style.setProperty("--tint", card.tint);
+
+      const head = document.createElement("div");
+      head.className = "tipdeck-head";
+
+      const badge = document.createElement("span");
+      badge.className = "tipdeck-badge";
+      badge.textContent = card.badge || "Tip " + (idx + 1);
+      head.appendChild(badge);
+
+      const art = tipIcons[card.icon];
+      if (art) {
+        const icon = document.createElement("span");
+        icon.className = "tipdeck-icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML =
+          `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${art}</svg>`;
+        head.appendChild(icon);
+      }
+
+      const title = document.createElement("h3");
+      title.className = "tipdeck-title";
+      title.textContent = card.title || "";
+
+      const line = document.createElement("p");
+      line.className = "tipdeck-line";
+      line.textContent = card.line || "";
+
+      c.append(head, title, line);
+
+      const panel = document.createElement("div");
+      panel.className = "tipdeck-panel";
+
+      const bubble = document.createElement("div");
+      bubble.className = "tipdeck-bubble";
+
+      const text = document.createElement("p");
+      text.className = "tipdeck-prompt";
+      text.textContent = card.prompt || "";
+      bubble.appendChild(text);
+
+      if (card.prompt) {
+        const btn = document.createElement("button");
+        btn.className = "copy-btn tipdeck-copy";
+        btn.type = "button";
+        btn.setAttribute(
+          "aria-label",
+          "Copy the example for " + (card.title || "this tip")
+        );
+        btn.innerHTML = `<span class="copy-icon">${copyIconSVG}</span><span class="copy-label">Copy</span>`;
+        btn.addEventListener("click", () => copyText(card.prompt, btn));
+        bubble.appendChild(btn);
+      }
+
+      panel.appendChild(bubble);
+
+      // Tip 5 carries a follow-on line under its bubble on the slide.
+      if (card.note) {
+        const note = document.createElement("p");
+        note.className = "tipdeck-note";
+        note.textContent = card.note;
+        panel.appendChild(note);
+      }
+
+      c.appendChild(panel);
+      deck.appendChild(c);
+    });
+
+    wrap.appendChild(deck);
+    wrap.appendChild(buildDeckNav(deck, ".tipdeck-card", cards.length, "tip"));
+    return wrap;
   }
 
   // UI style library — swipe through design directions, each showing the
@@ -4350,6 +4452,14 @@
         h.style.cssText = "display:block;margin:40px 0 12px";
         h.textContent = note.title;
         els.content.appendChild(h);
+        // The masthead only carries the first note's subtitle, so a follow-on
+        // note shows its own under its heading rather than losing it.
+        if (note.subtitle) {
+          const sub = document.createElement("p");
+          sub.className = "note-lede";
+          sub.textContent = note.subtitle;
+          els.content.appendChild(sub);
+        }
       }
 
       // Sections may be grouped under a shared `pillar` label — insert a
